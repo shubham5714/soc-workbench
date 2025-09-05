@@ -1,18 +1,10 @@
 export const convertions = [
   {
-    name: "Bandung",
-    value: 3260,
+    name: "SLA Met",
+    value: 326,
   },
   {
-    name: "Yogyakarta",
-    value: 12320,
-  },
-  {
-    name: "Jakarta",
-    value: 1320,
-  },
-  {
-    name: "Kebumen",
-    value: 320,
+    name: "SLA Not Met",
+    value: 12,
   },
 ];

@@ -1,22 +1,18 @@
 export const ticketByChannels = [
   {
-    type: "Email",
+    type: "Critical",
     value: 2013,
   },
   {
-    type: "Live Chat",
+    type: "High",
     value: 834,
   },
   {
-    type: "Contact Form",
+    type: "Medium",
     value: 276,
   },
   {
-    type: "Messenger",
+    type: "Low",
     value: 250,
-  },
-  {
-    type: "WhatsApp",
-    value: 103,
   },
 ];
