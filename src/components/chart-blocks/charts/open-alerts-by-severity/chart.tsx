@@ -32,8 +32,8 @@ export default function Chart({ data }: ChartProps) {
         values: data
       }
     ],
-    outerRadius: 0.9,
-    innerRadius: 0.4,
+    outerRadius: 0.8,
+    innerRadius: 0.5,
     padAngle: 0.6,
     valueField: 'value',
     categoryField: 'type',
@@ -75,7 +75,7 @@ export default function Chart({ data }: ChartProps) {
               {
                 text: data?.type || 'Unknown',
                 fill: textColors.secondary,
-                fontSize: 14,
+                fontSize: 16,
                 fontWeight: 500,
                 stroke: false
               }
