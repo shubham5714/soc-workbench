@@ -6,6 +6,7 @@ CREATE TABLE IF NOT EXISTS tickets (
   description TEXT,
   status TEXT DEFAULT 'open',
   priority TEXT DEFAULT 'medium',
+  severity TEXT DEFAULT 'medium',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
@@ -28,10 +29,10 @@ ALTER PUBLICATION supabase_realtime ADD TABLE tickets;
 ALTER PUBLICATION supabase_realtime ADD TABLE users;
 
 -- Insert sample data for testing
-INSERT INTO tickets (tenant_id, title, description, status, priority) VALUES
-('tenant_1', 'Login Issue', 'User cannot log into the system', 'open', 'high'),
-('tenant_1', 'Feature Request', 'Add dark mode support', 'in_progress', 'medium'),
-('tenant_1', 'Bug Report', 'Button not working on mobile', 'resolved', 'low'),
-('tenant_2', 'Database Error', 'Connection timeout issues', 'open', 'critical'),
-('tenant_2', 'UI Improvement', 'Update dashboard layout', 'open', 'medium')
+INSERT INTO tickets (tenant_id, title, description, status, priority, severity) VALUES
+('tenant_1', 'Login Issue', 'User cannot log into the system', 'open', 'high', 'critical'),
+('tenant_1', 'Feature Request', 'Add dark mode support', 'in_progress', 'medium', 'low'),
+('tenant_1', 'Bug Report', 'Button not working on mobile', 'resolved', 'low', 'medium'),
+('tenant_2', 'Database Error', 'Connection timeout issues', 'open', 'critical', 'high'),
+('tenant_2', 'UI Improvement', 'Update dashboard layout', 'open', 'medium', 'low')
 ON CONFLICT DO NOTHING;

@@ -80,3 +80,53 @@ export async function getTotalTicketsCount(): Promise<number> {
     return 0;
   }
 }
+
+// Get open alerts by severity
+export async function getOpenAlertsBySeverity(): Promise<Array<{ type: string; value: number }>> {
+  try {
+    console.log('Fetching open alerts by severity from Supabase...');
+    
+    const tenantId = await getCurrentUserTenantId();
+    if (!tenantId) {
+      console.log('No tenant ID found for user');
+      return [];
+    }
+    
+    // Filter open tickets by tenant_id and group by severity
+    const { data, error } = await supabase
+      .from('tickets')
+      .select('severity')
+      .eq('tenant_id', tenantId)
+      .eq('status', 'open');
+    
+    console.log('Open alerts query response:', { data, error });
+    
+    if (error) {
+      console.error('Error with open alerts query:', error);
+      return [];
+    }
+    
+    if (!data || data.length === 0) {
+      return [];
+    }
+    
+    // Group by severity and count
+    const severityCounts = data.reduce((acc: Record<string, number>, ticket) => {
+      const severity = ticket.severity || 'Unknown';
+      acc[severity] = (acc[severity] || 0) + 1;
+      return acc;
+    }, {});
+    
+    // Convert to chart format
+    const result = Object.entries(severityCounts).map(([severity, count]) => ({
+      type: severity.charAt(0).toUpperCase() + severity.slice(1),
+      value: count
+    }));
+    
+    console.log('Processed alerts by severity:', result);
+    return result;
+  } catch (error) {
+    console.error('Error fetching open alerts by severity:', error);
+    return [];
+  }
+}
