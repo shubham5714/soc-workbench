@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Container from "@/components/container";
 import { getStaticMetrics, createTotalTicketsMetric } from "@/data/metrics";
 import { getTotalTicketsCount } from "@/lib/supabase";
+import { useAuth } from "@/components/auth/auth-provider";
 import MetricCard from "./components/metric-card";
 
 type Metric = {
@@ -13,11 +14,17 @@ type Metric = {
 };
 
 export default function Metrics() {
+  const { user } = useAuth();
   const [totalTicketsCount, setTotalTicketsCount] = useState<number>(0);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     async function fetchTicketsCount() {
+      if (!user) {
+        setIsLoading(false);
+        return;
+      }
+
       try {
         const count = await getTotalTicketsCount();
         setTotalTicketsCount(count);
@@ -29,7 +36,7 @@ export default function Metrics() {
     }
 
     fetchTicketsCount();
-  }, []);
+  }, [user]);
 
   const staticMetrics = getStaticMetrics();
   const totalTicketsMetric = createTotalTicketsMetric(totalTicketsCount);
