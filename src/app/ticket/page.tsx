@@ -237,15 +237,6 @@ export default function TicketPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <Container>
-        <div className="mb-6">
-          <h1 className="text-3xl font-bold text-foreground">Tickets</h1>
-          <p className="text-muted-foreground mt-2">
-            Manage and track your support tickets
-          </p>
-        </div>
-      </Container>
 
       {/* Filters and Search */}
       <Container>
