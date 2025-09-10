@@ -8,7 +8,7 @@ export default function TicketLayout({
 }) {
   return (
     <>
-      <TopNav title="Ticket" />
+      <TopNav title="Tickets" />
       <main>
         <Container>{children}</Container>
       </main>
